@@ -1,6 +1,6 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  modules: ['@nuxt/eslint', '@nuxt/ui'],
+  modules: ['@nuxt/eslint', '@nuxt/ui', 'nuxt-auth-utils'],
   devtools: { enabled: true },
   app: {
     head: {
@@ -12,7 +12,15 @@ export default defineNuxtConfig({
       }], // подключение иконки
     },
   },
-  css: ['~/assets/css/main.css'], // ~ значит папка app
+  css: ['~/assets/css/main.css'],
+  runtimeConfig: {
+    session: {
+      // password: '',
+      // // NUXT_SESSION_PASSWORD
+      maxAge: 60 * 60 * 24 * 7, // 7 дней живут куки
+    },
+  },
+  // ~ значит папка app
   compatibilityDate: '2025-07-15',
   eslint: {
     config: { stylistic: true },
