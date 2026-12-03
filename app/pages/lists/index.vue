@@ -11,5 +11,5 @@
 </template>
 
 <script setup lang="ts">
-useSeoMeta({ title: 'Мои вишлисты' })
+useSeoMeta({ title: 'Мои вишлист' })
 </script>
