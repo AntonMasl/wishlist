@@ -15,8 +15,7 @@ export default defineNuxtConfig({
   css: ['~/assets/css/main.css'],
   runtimeConfig: {
     session: {
-      // password: '',
-      // // NUXT_SESSION_PASSWORD
+      // секрет сессии задаётся через NUXT_APP_SECRET в .env
       maxAge: 60 * 60 * 24 * 7, // 7 дней живут куки
     },
   },

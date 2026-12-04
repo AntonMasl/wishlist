@@ -1,6 +1,9 @@
 <template>
   <UContainer class="text-2xl font-semibold">
     <h1>Мои вишлисты</h1>
+    <p class="mt-1 text-muted">
+      Привет, {{ user?.name }}
+    </p>
     <UEmpty
       class="mt-8"
       icon="i-lucide-gift"
@@ -11,5 +14,9 @@
 </template>
 
 <script setup lang="ts">
+definePageMeta({ middleware: 'auth' })
+
 useSeoMeta({ title: 'Мои вишлисты' })
+
+const { user } = useUserSession()
 </script>
