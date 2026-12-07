@@ -14,6 +14,7 @@ export default defineNuxtConfig({
   },
   css: ['~/assets/css/main.css'],
   runtimeConfig: {
+    databaseUrl: 'file:local.db',
     session: {
       // секрет сессии задаётся через NUXT_APP_SECRET в .env
       maxAge: 60 * 60 * 24 * 7, // 7 дней живут куки
