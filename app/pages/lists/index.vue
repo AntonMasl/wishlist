@@ -41,7 +41,9 @@
         v-for="wishlist in wishlists"
         :key="wishlist.id"
       >
-        <UCard>{{ wishlist.title }}</UCard>
+        <NuxtLink :to="`lists/${wishlist.id}`">
+          <UCard class="transition hover:bg-elevated">{{ wishlist.title }}</UCard>
+        </NuxtLink>
       </li>
     </ul>
   </UContainer>
@@ -54,18 +56,17 @@ useSeoMeta({ title: 'Мои вишлисты' })
 
 const { user } = useUserSession()
 const toast = useToast()
-const { data: wishlists, refresh } = await useFetch('/api/wishlists')
+const { data: wishlists } = await useFetch('/api/wishlists')
 
 const state = reactive({ title: '' })
 
 async function create() {
   try {
-    await $fetch('/api/wishlists', {
+    const wishlist = await $fetch('/api/wishlists', {
       method: 'POST',
       body: state,
     })
-    state.title = ''
-    await refresh()
+    await navigateTo(`/lists/${wishlist.id}`)
   }
   catch (error) {
     const message = (error as { data?: { message?: string } }).data?.message
