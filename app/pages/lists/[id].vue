@@ -24,6 +24,7 @@
         icon="i-lucide-trash-2"
         label="Удалить"
         color="error"
+        variant="soft"
         @click="deleteOpen = true"
       />
     </div>
@@ -127,7 +128,7 @@
     <UModal
       v-model:open="giftDeleteOpen"
       title="Удалить подарок?"
-      :description="`${giftToDelete?.title} удалиться насовсем, отменить это будет нельзя`"
+      :description="`${giftToDelete?.title} удалится насовсем, отменить это будет нельзя`"
       :ui="{ footer: 'justify-end' }"
     >
       <template #footer>
@@ -182,6 +183,10 @@ async function deleteWishlist() {
     toast.add({
       title: message ?? 'Не удалось удалить вишлист', color: 'error',
     })
+  }
+  finally {
+    deleting.value = false
+    deleteOpen.value = false
   }
 }
 

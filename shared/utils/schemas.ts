@@ -15,7 +15,7 @@ export const giftSchema = z.object({
     .min(1, 'Введите название')
     .max(100, 'Не длиннее 200 символов'),
   url: z
-    .url({ protocol: /^https?$/ })
+    .url({ protocol: /^https?$/, error: 'Нужна ссылка в виде https://...' })
     .max(2000, 'Слишком длинная сслыка')
     .or(z.literal(''))
     .transform(value => value || null),
