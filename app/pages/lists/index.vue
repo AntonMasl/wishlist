@@ -1,6 +1,8 @@
 <template>
-  <UContainer class="text-2xl font-semibold">
-    <h1>Мои вишлисты</h1>
+  <UContainer class="py-10">
+    <h1 class="text-2xl font-semibold">
+      Мои вишлисты
+    </h1>
     <p class="mt-1 text-muted">
       Привет, {{ user?.name }}
     </p>
