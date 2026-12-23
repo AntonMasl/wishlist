@@ -76,6 +76,7 @@ definePageMeta({ layout: 'guest' })
 
 const route = useRoute()
 const toast = useToast()
+const config = useRuntimeConfig()
 
 const apiUrl = `/api/guest/${route.params.slug}` as const
 
@@ -85,7 +86,20 @@ if (error.value) {
   throw createError({ statusCode: error.value.statusCode, message: 'Вишлист не найден', fatal: true })
 }
 
-useSeoMeta({ title: () => wishlist.value?.title })
+useSeoMeta({
+  title: () => wishlist.value?.title,
+  ogTitle: () => wishlist.value?.title,
+  // для поисковиков
+  description: 'Выберите подарок и забронируйте его, чтобы не подарите то же, что и другие',
+  // для соцсетей
+  ogDescription: `${wishlist.value?.owner.name} собирает подарки. Выберите подарки и забронируйте его, чтобы не подарите то же, что и другие`,
+  ogImage: `${config.public.siteUrl}/og.png`,
+  ogSiteName: 'Вишлист',
+  twitterCard: 'summary_large_image',
+  // noindex - не показывать страницу в поиске
+  // nofollow - не ходить по ссылкам с неё
+  robots: 'noindex, nofollow',
+})
 
 async function toggleReservation(giftId: number, method: 'POST' | 'DELETE') {
   try {

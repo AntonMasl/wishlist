@@ -19,6 +19,10 @@ export default defineNuxtConfig({
       // секрет сессии задаётся через NUXT_APP_SECRET в .env
       maxAge: 60 * 60 * 24 * 7, // 7 дней живут куки
     },
+    // NUXT_PUBLIC_SITE_URL
+    public: {
+      siteUrl: 'http://localhost:3000',
+    },
   },
   // ~ значит папка app
   compatibilityDate: '2025-07-15',
