@@ -7,6 +7,9 @@ export default defineEventHandler(async (event) => {
     .select({
       id: tables.wishlists.id,
       title: tables.wishlists.title,
+      emoji: tables.wishlists.emoji,
+      color: tables.wishlists.color,
+      eventDate: tables.wishlists.eventDate,
     })
     .from(tables.wishlists)
     .where(eq(tables.wishlists.userId, user.id))
