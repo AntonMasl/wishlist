@@ -117,7 +117,7 @@
       :title="editedGift ? 'Изменить подарок' : 'Новый подарок'"
     >
       <template #body>
-        <GiftForm
+        <LazyGiftForm
           :gift="editedGift"
           @submit="saveGift"
         />
@@ -151,7 +151,7 @@
       title="Настройки вишлиста"
     >
       <template #body>
-        <WishlistForm
+        <LazyWishlistForm
           :wishlist="wishlist"
           @submit="saveSettings"
         />
