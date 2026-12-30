@@ -14,7 +14,7 @@ export default defineEventHandler(async (event) => {
     .select(giftColumns)
     .from(tables.gifts)
     .where(eq(tables.gifts.wishlistId, wishlist.id))
-    .orderBy(asc(tables.gifts.id))
+    .orderBy(asc(tables.gifts.position), asc(tables.gifts.id)) // сначала сортируем по позиции, а у кого позиция одинаковая по id
 
   return {
     title: wishlist.title,
